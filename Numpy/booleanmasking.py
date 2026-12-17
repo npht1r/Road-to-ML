@@ -2,7 +2,7 @@ import numpy as np
 
 scores = np.array([45, 80, 65, 90, 35, 75, 100])
 
-mask = scores > 70
+mask = scores > 7
 
 print(scores[mask])
 
