@@ -182,12 +182,12 @@ print(index_train)
 print(index_test)
 
 mask_range = range_ori == 0
+colum_zero = np.all(final_x_train[:, mask_range] == 0)
 print(mask_range)
 if(np.all(mask_range==False)):
     print("Constant Column : PASS")
 else:
-    colum_zero = np.all(final_x_train[:,mask_range],axis=0)
-    if(np.all(colum_zero==False)):
+    if(np.all(colum_zero==True)):
         print("All Colum Is Zero")
     else:
         print("Have Colum Not Zero")
@@ -236,7 +236,7 @@ bool_mask = np.array([
     ,
     np.unique(np.concatenate((index_train,index_test))).size == np.concatenate((index_train,index_test)).size
     ,
-    np.all((final_x_train>=0-(10**-8)) & (final_x_train<=1+(10**-8)))
+    np.all((final_x_train>=0-(10**-8)) & (final_x_train<=1+(10**-8))) & ( (np.all(mask_range==False)) | (np.all(colum_zero==True)) )
 ])
 
 text2  = np.array([
