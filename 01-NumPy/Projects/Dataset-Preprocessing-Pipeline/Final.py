@@ -41,7 +41,7 @@ mean_colum = np.nanmean(data_new,axis=0)
 
 print(shape,dimension,size,count_inf,repace_row,type)
 print(mean_colum)
-
+print(np.sum(np.isnan(data), axis=0))
 
 print("------------------------- stage 2 -------------------------------")
 
@@ -208,6 +208,8 @@ text1 = np.array([
 ])
 
 bool_mask1 = np.array([count_check == np.array([22,20,2,14,6,4])])
+b = np.sum(~bool_mask1)
+bool_mask1 = np.where(bool_mask1,"PASS","FALSE")
 
 for i in range(len(text1)):
     print(text1[i],":",count_check[i])
@@ -215,10 +217,10 @@ for i in range(len(text1)):
 print("========== FINAL VERIFICATION =======")
 
 bool_mask = np.array([
-    (np.sum(np.isnan(final_x_train)) + np.sum(np.isnan(final_x_test))+np.sum(np.isnan(final_y_train)) + np.sum(np.isnan(final_y_train)) == 0)
+    (np.sum(np.isnan(final_x_train)) + np.sum(np.isnan(final_x_test))+np.sum(np.isnan(final_y_train)) + np.sum(np.isnan(final_y_test)) == 0)
     ,
     np.sum(np.isinf(final_x_train)) + np.sum(np.isinf(final_x_test))
-    +np.sum(np.isinf(final_y_train)) + np.sum(np.isinf(final_y_train)) == 0
+    +np.sum(np.isinf(final_y_train)) + np.sum(np.isinf(final_y_test)) == 0
     ,
     (final_x_train.ndim == 2) & (final_x_test.ndim == 2) & (final_x_train.shape[1] == 4) & (final_x_test.shape[1] == 4 ) & (final_y_train.ndim == 1) & (final_y_test.ndim == 1)
     ,
@@ -241,10 +243,14 @@ text2  = np.array([
     "Normalization"
 ])
 
+a = np.sum(~bool_mask)
+bool_mask = np.where(bool_mask,"PASS","FALSE")
+
+
 for i in range(7):
     print(text2[i],":",bool_mask[i])
 
-if((np.sum(~bool_mask) == 0) & (np.sum(~bool_mask1) == 0)):
+if((a == 0) & (b == 0)):
     print("=====================================\n\nFINAL STATUS: READY FOR MACHINE LEARNING")
 else:
     print("=====================================\n\nFINAL STATUS: DATASET VALIDATION FAILED")
