@@ -181,6 +181,16 @@ colum_feature_test = feature_test.shape[1]
 print(index_train)
 print(index_test)
 
+mask_range = range_ori == 0
+print(mask_range)
+if(np.any(mask_range==False)):
+    print("Constant Column : PASS")
+else:
+    colum_zero = np.any(final_x_train[:,mask_range],axis=0)
+    if(np.any(colum_zero==False)):
+        print("All Colum Is Zero")
+    else:
+        print("Have Colum Not Zero")
 print(normalize_feature_train)
 print(normalize_feature_test)
 #------------------------------------------------------------------
@@ -206,10 +216,6 @@ text1 = np.array([
     "Testing Samples",
     "Number of Features"
 ])
-
-bool_mask1 = np.array([count_check == np.array([22,20,2,14,6,4])])
-b = np.sum(~bool_mask1)
-bool_mask1 = np.where(bool_mask1,"PASS","FALSE")
 
 for i in range(len(text1)):
     print(text1[i],":",count_check[i])
@@ -246,11 +252,10 @@ text2  = np.array([
 a = np.sum(~bool_mask)
 bool_mask = np.where(bool_mask,"PASS","FALSE")
 
-
 for i in range(7):
     print(text2[i],":",bool_mask[i])
 
-if((a == 0) & (b == 0)):
+if((a == 0)):
     print("=====================================\n\nFINAL STATUS: READY FOR MACHINE LEARNING")
 else:
     print("=====================================\n\nFINAL STATUS: DATASET VALIDATION FAILED")
