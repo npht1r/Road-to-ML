@@ -42,6 +42,7 @@ mean_colum = np.nanmean(data_new,axis=0)
 print(shape,dimension,size,count_inf,repace_row,type)
 print(mean_colum)
 
+
 print("------------------------- stage 2 -------------------------------")
 
 clean_data = np.unique(data_new,axis=0)
@@ -51,6 +52,8 @@ clean_data = clean_data[mask]
 
 print("row before : ",data.shape[0])
 print("row after : ",clean_data.shape[0])
+print(clean_data)
+
 
 print("------------------------- stage 3 -------------------------------")
 feature= clean_data[:,0:4]
@@ -66,8 +69,8 @@ rng = np.random.default_rng(42)
 index = rng.permutation(clean_data.shape[0])
 
 n = index.size
-n_train =np.round( n * 0.7).astype(int)
-n_test = np.round(n * 0.3).astype(int)
+n_train =int( n * 0.7)
+n_test = n-n_train
 index_train = index[:n_train]
 index_test = index[n_train:]
 
@@ -137,9 +140,10 @@ ranges = np.where(range_ori==0,1,range_ori)
 
 normalize_feature_train = (feature_train - min_feature) / (ranges)
 normalize_feature_test = (feature_test - min_feature) / (ranges)
-#print("min : ",min_feature)
-#print("max : ",max_feature)
-#print("range : ",range)
+print("Min:", min_feature)
+print("Max:", max_feature)
+print("Original Range:", range_ori)
+print("Safe Range:", ranges)
 
 print("feature test normalize")
 print(normalize_feature_test)
