@@ -28,36 +28,37 @@ data = np.array([
 ])
 
 
-# ------------------------- stage 1 -------------------------------
+print("------------------------- stage 1 -------------------------------")
 shape =data.shape
+dimension = data.ndim
 size = data.size
 type = data.dtype
 count_inf = np.sum(np.isinf(data))
-repace_row = data.size-np.unique(data,axis=0).size
+repace_row = data.shape[0]-np.unique(data,axis=0).shape[0]
 
 data_new = np.where(np.isinf(data),np.nan,data)
 mean_colum = np.nanmean(data_new,axis=0)
 
-#print(shape,size,count_inf,repace_row,type)
-#print(mean_colum)
+print(shape,dimension,size,count_inf,repace_row,type)
+print(mean_colum)
 
-# ------------------------- stage 2 -------------------------------
+print("------------------------- stage 2 -------------------------------")
+
 clean_data = np.unique(data_new,axis=0)
 mask = (clean_data[:,0]>0) | (np.isfinite(clean_data[:,0]) == False)
 clean_data = clean_data[mask]
 
 
-#print("row before : ",data.shape[0])
-#print("row after : ",clean_data.shape[0])
-#print("data : ------------------------------")
-# ------------------------- stage 3 -------------------------------
+print("row before : ",data.shape[0])
+print("row after : ",clean_data.shape[0])
 
+print("------------------------- stage 3 -------------------------------")
 feature= clean_data[:,0:4]
 target = clean_data[:,4]
 
-#print(feature.shape,target.shape)
+print(feature.shape,target.shape)
 
-# ------------------------- stage 4 -------------------------------
+print("------------------------- stage 4 -------------------------------")
 
 #Train 70% Test 30%
 
@@ -78,16 +79,16 @@ feature_test = feature[index_test]
 target_train = target[index_train]
 target_test = target[index_test]
 
-#print("Shape Feature  ")
-#print("Feature Train : ", feature_train.shape)
-#print("Feature Test : ",feature_test.shape)
+print("Shape Feature  ")
+print("Feature Train : ", feature_train.shape)
+print("Feature Test : ",feature_test.shape)
 
-#print("Shape Target")
-#print("Target Train : ",target_train.shape)
-#print("Target Test : ",target_test.shape)
+print("Shape Target")
+print("Target Train : ",target_train.shape)
+print("Target Test : ",target_test.shape)
 
 
-# ------------------------- stage 5 -------------------------------
+print("------------------------- stage 5 -------------------------------")
 
 median_feature = np.nanmedian(feature_train,axis=0)
 #print(median_feature)
@@ -105,9 +106,9 @@ nan_count_test = np.sum(np.isnan(feature_test))
 inf_count_test = np.sum(np.isinf(feature_test))
 
 feature_nan_inf = nan_count_train+inf_count_train+nan_count_test+inf_count_test
-#print(feature_nan_inf)
+print("feature_nan_inf :",feature_nan_inf)
 
-# ------------------------- stage 6 -------------------------------
+print("------------------------- stage 6 -------------------------------")
 
 #Q1 of FeatureTrain
 Q1 = np.percentile(feature_train,25,axis=0)
@@ -121,33 +122,33 @@ upper = Q3 + (1.5*IQR)
 outlier_feature_train = (feature_train < lower) | (feature_train > upper)
 
 count_outlier_colum = np.sum(outlier_feature_train,axis=0)
-#print(count_outlier_colum)
+print(count_outlier_colum)
 
 mask = np.any(outlier_feature_train,axis=1)
-#print(feature_train[mask])
+print(feature_train[mask])
 
-# ------------------------- stage 7 -------------------------------
+print("------------------------- stage 7 -------------------------------")
 
 min_feature = np.min(feature_train,axis=0)
 max_feature = np.max(feature_train,axis=0)
 
 range_ori = max_feature-min_feature
-range = np.where(range_ori==0,1,range_ori)
+ranges = np.where(range_ori==0,1,range_ori)
 
-normalize_feature_train = (feature_train - min_feature) / (range)
-normalize_feature_test = (feature_test - min_feature) / (range)
+normalize_feature_train = (feature_train - min_feature) / (ranges)
+normalize_feature_test = (feature_test - min_feature) / (ranges)
 #print("min : ",min_feature)
 #print("max : ",max_feature)
 #print("range : ",range)
 
-#print("feature test normalize")
-#print(normalize_feature_test)
+print("feature test normalize")
+print(normalize_feature_test)
 final_x_train = normalize_feature_train
 final_x_test = normalize_feature_test
 
 final_y_train = target_train
 final_y_test = target_test
-# ------------------------- stage 8 -------------------------------
+print("------------------------- stage 8 -------------------------------")
 
 nan_feature_train_chk = np.sum(np.isnan(feature_train))
 inf_feature_test_chk = np.sum(np.isinf(feature_test))
@@ -184,42 +185,62 @@ print(normalize_feature_test)
 
 print("========== DATASET SUMMARY ==========")
 
-print("Original Samples :",data.shape[0])
-print("Cleaned Samples :",clean_data.shape[0])
-print("Removed Samples :",data.shape[0]-clean_data.shape[0])
-print("Training Samples :",feature_train.shape[0])
-print("Testing Samples :",feature_test.shape[0])
-print("Number of Features :",feature_train.shape[1])
+count_check = np.array([
+    data.shape[0],
+    clean_data.shape[0],
+    data.shape[0]-clean_data.shape[0],
+    feature_train.shape[0],
+    feature_test.shape[0],
+    feature_train.shape[1]
+])
+
+text1 = np.array([
+    "Original Samples",
+    "Cleaned Samples",
+    "Removed Samples",
+    "Training Samples",
+    "Testing Samples",
+    "Number of Features"
+])
+
+bool_mask1 = np.array([count_check == np.array([22,20,2,14,6,4])])
+
+for i in range(len(text1)):
+    print(text1[i],":",count_check[i])
+
 print("========== FINAL VERIFICATION =======")
 
-print("Missing Values :",
-    np.sum(np.isnan(final_x_train)) + np.sum(np.isnan(final_x_test))
-    +np.sum(np.isnan(final_y_train)) + np.sum(np.isnan(final_y_train)) == 0 
-    )
-
-print("Infinity Values :",
+bool_mask = np.array([
+    (np.sum(np.isnan(final_x_train)) + np.sum(np.isnan(final_x_test))+np.sum(np.isnan(final_y_train)) + np.sum(np.isnan(final_y_train)) == 0)
+    ,
     np.sum(np.isinf(final_x_train)) + np.sum(np.isinf(final_x_test))
-    +np.sum(np.isinf(final_y_train)) + np.sum(np.isinf(final_y_train)) == 0 
-    )
-
-print("Shape Validation :",
-    (final_x_train.ndim == 2) & (final_x_test.ndim == 2) & 
-    (final_x_train.shape[1] == 4) & (final_x_test.shape[1] == 4 ) & (final_y_train.ndim == 1) & (final_y_test.ndim == 1)
-    )
-
-print("Sample Alignment :",(final_x_train.shape[0]==final_y_train.size) & (final_x_test.shape[0]==final_y_test.size))
-
-print("Train/Test Split :",
-    (final_x_train.shape[0] == int(n*0.7)) & (final_y_train.shape[0] == int(n*0.7)) & 
-    (final_x_test.shape[0] == int(n*0.3)) & (final_y_test.shape[0] == int(n*0.3)) 
-    )
-
-print("Index Overlap :",
+    +np.sum(np.isinf(final_y_train)) + np.sum(np.isinf(final_y_train)) == 0
+    ,
+    (final_x_train.ndim == 2) & (final_x_test.ndim == 2) & (final_x_train.shape[1] == 4) & (final_x_test.shape[1] == 4 ) & (final_y_train.ndim == 1) & (final_y_test.ndim == 1)
+    ,
+    (final_x_train.shape[0]==final_y_train.size) & (final_x_test.shape[0]==final_y_test.size)
+    ,
+    (final_x_train.shape[0] == int(n*0.7)) & (final_y_train.shape[0] == int(n*0.7)) & (final_x_test.shape[0] == int(n*0.3)) & (final_y_test.shape[0] == int(n*0.3))
+    ,
     np.unique(np.concatenate((index_train,index_test))).size == np.concatenate((index_train,index_test)).size
-    )
+    ,
+    np.sum(np.where(~(final_x_train>=0-(10**-8)) & (final_x_train<=1+(10**-8)))) == 0
+])
 
-print("Normalization :",
-    (np.sum(np.where(~(final_x_train>=0-(10**-8)) & (final_x_train<=1+(10**-8)))) == 0)
-    )
+text2  = np.array([
+    "Missing Values",
+    "Infinity Values",
+    "Shape Validation",
+    "Sample Alignment",
+    "Train/Test Split",
+    "Index Overlap",
+    "Normalization"
+])
 
-print("=====================================\n\nFINAL STATUS: READY FOR MACHINE LEARNING")
+for i in range(7):
+    print(text2[i],":",bool_mask[i])
+
+if((np.sum(~bool_mask) == 0) & (np.sum(~bool_mask1) == 0)):
+    print("=====================================\n\nFINAL STATUS: READY FOR MACHINE LEARNING")
+else:
+    print("=====================================\n\nFINAL STATUS: DATASET VALIDATION FAILED")
