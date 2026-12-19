@@ -183,7 +183,7 @@ print(index_test)
 
 mask_range = range_ori == 0
 print(mask_range)
-if(np.any(mask_range==False)):
+if(np.all(mask_range==False)):
     print("Constant Column : PASS")
 else:
     colum_zero = np.all(final_x_train[:,mask_range],axis=0)
