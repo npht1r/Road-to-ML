@@ -226,7 +226,7 @@ bool_mask = np.array([
     ,
     (final_x_train.shape[0]==final_y_train.size) & (final_x_test.shape[0]==final_y_test.size)
     ,
-    (final_x_train.shape[0] == int(n*0.7)) & (final_y_train.shape[0] == int(n*0.7)) & (final_x_test.shape[0] == int(n*0.3)) & (final_y_test.shape[0] == int(n*0.3))
+    (final_x_train.shape[0] == n_train) & (final_y_train.shape[0] == n_train) & (final_x_test.shape[0] == n_test) & (final_y_test.shape[0] == n_test)
     ,
     np.unique(np.concatenate((index_train,index_test))).size == np.concatenate((index_train,index_test)).size
     ,
