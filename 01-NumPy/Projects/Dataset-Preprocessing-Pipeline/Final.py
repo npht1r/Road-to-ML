@@ -230,7 +230,7 @@ bool_mask = np.array([
     ,
     np.unique(np.concatenate((index_train,index_test))).size == np.concatenate((index_train,index_test)).size
     ,
-    np.sum(np.where(~(final_x_train>=0-(10**-8)) & (final_x_train<=1+(10**-8)))) == 0
+    np.any((final_x_train>=0-(10**-8)) & (final_x_train<=1+(10**-8)))
 ])
 
 text2  = np.array([
