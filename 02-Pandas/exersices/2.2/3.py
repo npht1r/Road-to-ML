@@ -20,4 +20,4 @@ for x,y in df["Department"].value_counts(dropna=False).items():
 
 print("Department Percentage :")
 for x,y in df["Department"].value_counts(normalize=True,dropna=False).items():
-    print(x,':',y*100,'%')
+    print(x,':',f"{y*100:.2f}%")

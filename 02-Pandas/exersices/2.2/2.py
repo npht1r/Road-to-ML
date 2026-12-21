@@ -18,6 +18,12 @@ for x,y in df.count().items():
 
 print("===== DATA QUALITY SUMMARY =====")
 print("Total Missing Values :",df.isna().sum().sum())
-print("Missing Percentage   :",(df.isna().sum().sum() / df.size)*100,"%")
+print("Missing Percentage   :",end=" ")
+if(df.size != 0):
+    x = float((df.isna().sum().sum() / df.size)*100)
+    print(f"{x:.2f}%")
+else :
+    print(f"{0:.2f}%")
+
 print("uplicate Rows        :",df.duplicated().sum())
 print("Unique Rows          :",df.shape[0] - df.duplicated().sum())
