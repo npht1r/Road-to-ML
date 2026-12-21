@@ -11,6 +11,9 @@ s2 = pd.Series(
     index=["C", "A", "B"]
 )
 
-df = pd.DataFrame([s1,s2])
+df = pd.DataFrame({
+    "Score" : s1,
+    "Age" : s2
+})
 
 print(df)
