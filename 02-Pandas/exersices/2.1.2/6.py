@@ -13,8 +13,10 @@ contition = {
     "Dimension":s.ndim,
     "Size":s.size,
     "Data Type":s.dtype,
-    "Index":s.index,
+    "Index":s.index.to_list(),
     "Values":s.values,
+    "Name":s.name,
+    "Empty":s.empty
 }
 
 for (x,y) in contition.items():
