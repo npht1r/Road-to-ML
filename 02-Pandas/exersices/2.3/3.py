@@ -23,4 +23,7 @@ print("Total Students :",df.shape[0])
 print("Qualified Students",qual.shape[0])
 print("Unqualified Students",df.shape[0] - qual.shape[0])
 print("Missing Scores",df[mask].shape[0])
-print("Qualified Percentage",f"{((qual.shape[0]/df.shape[0]) * 100):.2f}%")
+if(df.shape[0] == 0):
+    print("Qualified Percentage",f"{0:.2f}%")
+else:
+    print("Qualified Percentage",f"{((qual.shape[0]/df.shape[0]) * 100):.2f}%")
