@@ -10,6 +10,7 @@ df1 = pd.DataFrame({
 
 df1.index.name = "ProductID"
 
+original =  df1.copy()
 processed_df = df1.copy()
 
 processed_df = processed_df.reset_index()
@@ -21,7 +22,7 @@ processed_df = processed_df.rename(columns={
 })
 mask = np.where((processed_df["Stock"] > 0).to_numpy(),1,0)
 print(mask)
-processed_df.insert(2,"Instock",mask)
+processed_df.insert(2,"InStock",mask)
 processed_df["StockValue"] = processed_df["Price"] * processed_df["Stock"]
 
 print("===== PROCESSED DATASET =====")
@@ -30,15 +31,15 @@ print(processed_df)
 print("===== DATASET SUMMARY =====")
 print("Total Products    :",processed_df.shape[0])
 print("Total Features    :",processed_df.shape[1])
-print("In-Stock Products :",processed_df["Instock"].sum())
-print("Out of Stock      :",processed_df.shape[0]-processed_df["Instock"].sum())
+print("In-Stock Products :",processed_df["InStock"].sum())
+print("Out of Stock      :",processed_df.shape[0]-processed_df["InStock"].sum())
 print("Total Stock Value :",processed_df["StockValue"].sum())
 
 print("===== ORIGINAL DATASET VERIFICATION =====")
 print("Original Shape     :",df1.shape)
 print("Original Columns   :",df1.columns.tolist())
 print("Original Index     :",df1.index.tolist())
-if((df1.shape == (4,4)) & (df1.columns.tolist() == ['Product', 'Price', 'Quantity', 'Category']) & (df1.index.tolist() == [201, 205, 202, 208])):
+if(df1.equals(original)):
     print("Original Unchanged : PASS")
 else:
     print("Original Unchanged : FAIL")

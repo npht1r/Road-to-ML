@@ -13,7 +13,7 @@ df.index.name = "ProductID"
 
 df.loc[205,"Quantity"] = 8
 df.loc[201,"Price"] += 100
-df.loc[210] = ["Web",1500,4,"Accessory"]
+df.loc[210] = ["Webcam",1500,4,"Accessory"]
 df.drop(index=[208],inplace=True)
 df = df.rename(columns={
     "Price" : "UnitPrice",
