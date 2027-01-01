@@ -20,6 +20,9 @@ df = df.replace([-np.inf,np.inf],np.nan)
 
 med_score = df["Score"].median()
 med_income = df["Income"].median()
+if pd.isna(med_score) or pd.isna(med_income):
+    print("CLEANING FAILED")
+    exit()
 
 df["Score"] = df["Score"].replace(np.nan,med_score)
 df["Income"] = df["Income"].replace(np.nan,med_income)
