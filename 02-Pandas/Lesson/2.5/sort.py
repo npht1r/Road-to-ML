@@ -7,6 +7,7 @@ df = pd.DataFrame({
     "Score": [90, 75, 85, 95, np.nan],
     "Department": ["AI", "Cyber", "Web", "AI", "Cyber"]
 })
+
 print(df)
 print("=====================================")
 df = df.sort_values(
@@ -18,5 +19,5 @@ df = df.sort_values(
 print(df)
 
 print("=====================================")
-df2 = df.sort_index(ascending=False)
+df2 = df.sort_index(ascending=True)
 print(df2)
