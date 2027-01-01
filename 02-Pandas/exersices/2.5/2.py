@@ -29,8 +29,8 @@ print(df)
 
 ori_row = original_df.shape[0]
 duplicate_row = original_df.shape[0]-df.shape[0]
-remain_nan = np.sum(df.isna())
-remain_inf = np.sum(df.isin([np.inf, -np.inf]))
+remain_nan = df.isna().sum().sum()
+remain_inf = df.isin([np.inf, -np.inf]).sum().sum()
 print("===== CLEANING SUMMARY =====")
 print("Original Rows          :",ori_row)
 print("Duplicate Rows Removed :",duplicate_row)

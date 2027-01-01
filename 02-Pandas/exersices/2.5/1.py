@@ -8,12 +8,12 @@ df = pd.DataFrame({
     "Score": [92, 88, 92, 70, np.nan, 88, 99]
 }, index=[101, 102, 103, 104, 105, 106, 107])
 
-mask = ((df["Department"] == "AI") | (df["Department"] == "Cyber")) & (df["Age"] >= 19) & (df["Score"].between(80,100,inclusive="both")) & (~df["Score"].isna().to_numpy())
+mask = (df["Department"].isin(["AI", "Cyber"])) & (df["Age"] >= 19) & (df["Score"].between(80,100,inclusive="both")) & (~df["Score"].isna().to_numpy())
 
 new_df = df[mask]
 
 new_df = new_df.sort_values(
-    ascending=False,
+    ascending=[False,True],
     by=["Score","Age"],
 )
 
@@ -27,4 +27,7 @@ print("===== SUMMARY =====")
 print("Total Candidates :",df.shape[0])
 print("Qualified Candidates :",new_df.shape[0])
 print("Rejected Candidates :",df.shape[0]-new_df.shape[0])
-print("Qualified Percentage :",f"{((new_df.shape[0]/df.shape[0])*100):.2f}%")
+if(new_df.shape[0]==0):
+    print("Qualified Percentage : 0.00%")
+else:
+    print("Qualified Percentage :",f"{((new_df.shape[0]/df.shape[0])*100):.2f}%")
